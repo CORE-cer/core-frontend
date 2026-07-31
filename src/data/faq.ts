@@ -221,6 +221,34 @@ export const schemaSpecificFAQ: SchemaSpecificFAQ = {
       },
     ],
   },
+  meteochile: {
+    overview: "MeteoChile Automatic Weather Station Observations",
+    description:
+      "Five-minute observations from Dirección Meteorológica de Chile (MeteoChile) EMA stations, including poll and source timestamps, station metadata, 25 weather metrics, and a validity flag for every metric.",
+    faqs: [
+      {
+        id: "meteochile-fields",
+        question: "What fields are available in the MeteoChile stream?",
+        answer:
+          "Observation events include station_code, WMO and ICAO codes, station_name, latitude, longitude, altitude, poll_at, and observed_at. Weather fields cover temperatures, humidity, radiation, pressure, precipitation, and wind readings at instant, average, and maximum intervals.",
+        category: "fields",
+      },
+      {
+        id: "meteochile-source-timing",
+        question: "Which timestamp does CEP use?",
+        answer:
+          "Data comes from the Dirección Meteorológica de Chile / MeteoChile EMA network and is polled every 5 minutes. CEP uses poll_at, the backend poll and ingestion time, for event ordering. observed_at is the exact source measurement timestamp in Unix nanoseconds; use it for source chronology and measurement age.",
+        category: "source",
+      },
+      {
+        id: "meteochile-validity",
+        question: "How should I read metric validity fields?",
+        answer:
+          "Each numeric metric has a matching *_valid boolean, such as temperature and temperature_valid. Check the boolean before using its number: false means the source value was missing or invalid, while a valid zero is a real measurement, such as 0 precipitation.",
+        category: "data quality",
+      },
+    ],
+  },
 };
 
 export const getSchemaInfo = (streamType: StreamType) => {

@@ -34,7 +34,7 @@ export type ExampleData = {
 };
 
 // Stream Types
-export type StreamType = "coinbase" | "bluesky";
+export type StreamType = "coinbase" | "bluesky" | "meteochile";
 
 export type StreamTypeExamples = Record<StreamType, ExampleData[]>;
 
