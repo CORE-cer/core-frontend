@@ -159,6 +159,23 @@ PARTITION BY [did]
 WITHIN 10 SECONDS`,
     },
   ],
+  meteochile: [
+    {
+      title: "Show all MeteoChile station observations and fields",
+      short_title: "All Observations",
+      query: `SELECT *
+FROM MeteoChile
+WHERE Observation`,
+    },
+    {
+      title:
+        "Show source measurement time, backend poll time in Unix nanoseconds, weather readings, and paired validity flags",
+      short_title: "Weather + Validity",
+      query: `SELECT X[station_code, station_name, observed_at, poll_at, temperature, temperature_valid, relative_humidity, relative_humidity_valid, wind_speed, wind_speed_valid, precipitation_1m, precipitation_1m_valid]
+FROM MeteoChile
+WHERE Observation AS X`,
+    },
+  ],
 };
 
 export default examples;

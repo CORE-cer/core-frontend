@@ -109,8 +109,10 @@ function StatusChip({ status }: { status: StreamStats["status"] }) {
 const VALUE_TYPE_NAMES: Record<number, string> = {
   0: "int",
   1: "double",
-  2: "string",
-  3: "bool",
+  2: "bool",
+  3: "string",
+  4: "date",
+  5: "primary_time",
 };
 
 function StreamSchema({ streamInfo }: { streamInfo: StreamInfo }) {
