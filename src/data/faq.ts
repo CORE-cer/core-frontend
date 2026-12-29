@@ -224,20 +224,20 @@ export const schemaSpecificFAQ: SchemaSpecificFAQ = {
   meteochile: {
     overview: "MeteoChile Automatic Weather Station Observations",
     description:
-      "Five-minute observations from Dirección Meteorológica de Chile (MeteoChile) EMA stations, including poll and source timestamps, station metadata, 25 weather metrics, and a validity flag for every metric.",
+      "Observations, polled every five minutes, from Dirección Meteorológica de Chile (MeteoChile) EMA stations, including source and poll timestamps, station metadata, 25 weather metrics, and a validity flag for every metric.",
     faqs: [
       {
         id: "meteochile-fields",
         question: "What fields are available in the MeteoChile stream?",
         answer:
-          "Observation events include station_code, WMO and ICAO codes, station_name, latitude, longitude, altitude, poll_at, and observed_at. Weather fields cover temperatures, humidity, radiation, pressure, precipitation, and wind readings at instant, average, and maximum intervals.",
+          "Observation events include station_code, WMO and ICAO codes, station_name, latitude, longitude, altitude, observed_at, and poll_at. Weather fields cover temperatures, humidity, radiation, pressure, precipitation, and wind readings at instant, average, and maximum intervals. In wind fields, _2m and _10m mean 2 and 10 minutes; in temperature fields they mean metres.",
         category: "fields",
       },
       {
         id: "meteochile-source-timing",
         question: "Which timestamp does CEP use?",
         answer:
-          "Data comes from the Dirección Meteorológica de Chile / MeteoChile EMA network and is polled every 5 minutes. CEP uses poll_at, the backend poll and ingestion time, for event ordering. observed_at is the exact source measurement timestamp in Unix nanoseconds; use it for source chronology and measurement age.",
+          "Data comes from the Dirección Meteorológica de Chile / MeteoChile EMA network and is polled every 5 minutes. CEP uses observed_at, the source measurement time, for event ordering and time windows. poll_at is when the backend fetched the reading, in Unix nanoseconds; compare the two for measurement delay. Events are held for 15 minutes so late stations can be ordered correctly.",
         category: "source",
       },
       {
